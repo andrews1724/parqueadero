@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parqueadero Inteligente</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Control de Parqueadero</h1>
+
+    <label>Tipo de vehículo</label>
+    <select id="tipo">
+        <option value="">Seleccione</option>
+        <option value="Automóvil">Automóvil</option>
+        <option value="Moto">Moto</option>
+    </select>
+
+    <label>Placa</label>
+    <input type="text" id="placa">
+
+    <label>Fecha y hora de ingreso</label>
+    <input type="datetime-local" id="ingreso">
+
+    <label>Fecha y hora de salida</label>
+    <input type="datetime-local" id="salida">
+
+    <button id="calcular">Calcular Pago</button>
+
+    <div id="resultado"></div>
+
+    <div id="pagoDiv" style="display:none;">
+        <label>Dinero entregado</label>
+        <input type="number" id="dinero">
+
+        <button id="pagar">Pagar</button>
+
+        <div id="cambio"></div>
+    </div>
+</div>
+
+<script src="codigo.js"></script>
+
+</body>
+</html>

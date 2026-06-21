@@ -1,0 +1,49 @@
+let inventario = JSON.parse(
+    localStorage.getItem("inventario")
+) || [];
+
+const formulario = document.getElementById("inventarioForm");
+const tabla = document.getElementById("tablaInventario");
+const totalInventario = document.getElementById("totalInventario");
+
+mostrarInventario();
+formulario.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const producto = document.getElementById("producto").value;
+    const precio = Number(document.getElementById("precio").value);
+    const tipo = document.getElementById("tipo").value;
+    const cantidad = Number(document.getElementById("cantidad").value);
+
+    let item = inventario.find(
+        p => p.producto.toLowerCase() === producto.toLowerCase()
+    );
+
+    if(!item){
+
+        item = {
+            producto,
+            precio,
+            entradas:0,
+            salidas:0,
+            saldo:0
+        };
+
+        inventario.push(item);
+    }
+
+    if(tipo === "entrada"){
+        item.entradas += cantidad;
+    }
+    else{
+        item.salidas += cantidad;
+    }
+
+    item.saldo = item.entradas - item.salidas;
+
+    guardarDatos();
+    mostrarInventario();
+
+    formulario.reset();
+});
